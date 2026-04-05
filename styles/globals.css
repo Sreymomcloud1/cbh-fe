@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: "Sora", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --background: #f5f4f0;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --border: #e5e0d8;
+  --primary: #c84b00;
+  --primary-foreground: #ffffff;
+  --secondary: #2d6a4f;
+  --muted: #f0ede6;
+  --muted-foreground: #78716c;
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-y: scroll; /* prevent layout shift from scrollbar */
+}
+
+.font-heading { font-family: var(--font-heading); }
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d4c5b0; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #b8a48a; }
+
+/* ── Focus ─────────────────────────────────────────────────── */
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* ── Mobile: remove tap highlight flash ─────────────────────── */
+* { -webkit-tap-highlight-color: transparent; }
+
+/* ── Mobile: smooth touch scrolling (iOS) ───────────────────── */
+html { -webkit-overflow-scrolling: touch; }
+
+/* ── Mobile: prevent iOS zoom on input focus ────────────────── */
+@media (max-width: 768px) {
+  input, select, textarea { font-size: 16px !important; }
+  button, a, [role="button"] { min-height: 40px; }
+}
+
+/* ── Images ─────────────────────────────────────────────────── */
+img { max-width: 100%; height: auto; }
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in  { animation: fadeIn  0.35s ease both; }
+.animate-slide-in { animation: slideIn 0.3s  ease both; }
+
+/* ── Utility: text line clamp ────────────────────────────────── */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
